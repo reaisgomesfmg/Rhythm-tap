@@ -1,4 +1,4 @@
-# rhythm tap
+﻿# rhythm tap
 
 **Jogo de ritmo desktop nativo** (Python + pygame) — não é app Electron nem site embrulhado.
 
@@ -10,8 +10,8 @@
 
 **Repo:** https://github.com/reaisgomesfmg/Rhythm-tap  
 
-**Site (GitHub Pages):** configure Pages na pasta `/website`  
-→ `https://reaisgomesfmg.github.io/Rhythm-tap/` (após ativar)
+**Site (GitHub Pages):** Settings → Pages → Deploy from branch `main` / folder `/website`  
+→ `https://reaisgomesfmg.github.io/Rhythm-tap/`
 
 ---
 
@@ -51,25 +51,19 @@ Pasta `website/`:
 - **Mods** — charts, skins, textures  
 - **Conta** — criar conta, favoritos, downloads (localStorage)
 
-Para servir local:
-
 ```bash
 cd website
 py -m http.server 5500
 ```
 
-Abra `http://localhost:5500` (o catálogo de mods usa `../mods/catalog.json`).
-
 ---
 
 ## Mods
 
-1. Baixe packs no site ou em `mods/`  
-2. Charts → `game/mods/` ou `game/charts/`  
-3. Skins → `game/skins/`  
-4. Reinicie o jogo  
+Charts → `game/mods/` ou `game/charts/`  
+Skins → `game/skins/`  
 
-Catálogo: [`mods/catalog.json`](mods/catalog.json)
+Catálogo: `mods/catalog.json`
 
 ---
 
@@ -81,7 +75,7 @@ py -m pip install pyinstaller
 pyinstaller --noconfirm --onefile --windowed --name RhythmTap main.py
 ```
 
-Copie `assets/` para junto do `.exe` em `dist/`.
+Copie `assets/` para junto do `.exe`.
 
 ---
 
@@ -89,13 +83,11 @@ Copie `assets/` para junto do `.exe` em `dist/`.
 
 ```
 game/           # cliente desktop (oficial)
-website/        # site hub (download, conta, mods)
+website/        # site hub
 mods/           # catálogo community
-legacy-web/     # protótipo browser antigo (não oficial)
+legacy-web/     # protótipo browser antigo
 ```
-
----
 
 ## Licença
 
-Projeto community / open source. Músicas de terceiros (ex.: AC/DC) são responsabilidade de quem adicionar os arquivos de áudio.
+Open source / community. Áudio de terceiros é responsabilidade de quem adicionar os arquivos.
