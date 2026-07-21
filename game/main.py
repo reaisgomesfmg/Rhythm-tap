@@ -77,6 +77,9 @@ def draw_text(surf, text, font, color, pos, center=False, shadow=True):
 
 
 def soft_rect(surf, rect, color, radius=16, width=0):
+    # pygame rejeita alpha em Surface normal — usa só RGB
+    if len(color) >= 3:
+        color = (int(color[0]), int(color[1]), int(color[2]))
     pygame.draw.rect(surf, color, rect, width=width, border_radius=radius)
 
 

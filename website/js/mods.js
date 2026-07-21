@@ -7,9 +7,9 @@
   // paths relative to website/ when served from website folder
   // and from repo root website/
   const CATALOG_URLS = [
-    "../mods/catalog.json",
-    "/mods/catalog.json",
     "https://raw.githubusercontent.com/reaisgomesfmg/Rhythm-tap/main/mods/catalog.json",
+    "../mods/catalog.json",
+    "../../mods/catalog.json",
   ];
 
   async function loadCatalog() {
