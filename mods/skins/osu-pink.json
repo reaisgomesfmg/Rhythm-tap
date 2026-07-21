@@ -1,0 +1,7 @@
+{
+  "name": "osu Pink",
+  "lane_colors": ["#ff66aa", "#66ccff", "#b3ff66", "#ffcc22"],
+  "bg": "#1a171f",
+  "accent": "#ff66aa",
+  "note_style_default": "circles"
+}

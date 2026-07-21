@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+game/dist/
+game/build/
+game/*.spec
+game/user_settings.json
+game/assets/tutorial.wav
+game/charts/_cache_*
+game/mods/_cache_*
+*.exe
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

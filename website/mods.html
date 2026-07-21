@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>mods — rhythm tap</title>
+  <link rel="stylesheet" href="css/site.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;600;800;900&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="bg-orbs" aria-hidden="true"></div>
+  <header class="top">
+    <a class="brand" href="index.html">rhythm<span>tap</span></a>
+    <nav class="nav">
+      <a href="index.html">home</a>
+      <a href="download.html">download</a>
+      <a href="mods.html" class="active">mods</a>
+      <a href="account.html" id="nav-account">conta</a>
+    </nav>
+    <a class="btn btn-sm" href="https://github.com/reaisgomesfmg/Rhythm-tap" target="_blank" rel="noopener">GitHub</a>
+  </header>
+
+  <main class="page">
+    <h1>mods hub</h1>
+    <p class="lead narrow">Charts, skins e texturas da comunidade. Baixe e coloque na pasta do jogo.</p>
+
+    <div class="tabs" id="mod-tabs">
+      <button class="tab active" data-tab="charts">charts</button>
+      <button class="tab" data-tab="skins">skins</button>
+      <button class="tab" data-tab="textures">textures</button>
+    </div>
+
+    <div id="mod-status" class="muted">carregando catálogo…</div>
+    <div id="mod-grid" class="mod-grid"></div>
+
+    <section class="card install-help">
+      <h3>como instalar</h3>
+      <ul>
+        <li><b>Charts (.rtp / .json)</b> → <code>game/mods/</code> ou <code>game/charts/</code></li>
+        <li><b>Skins</b> → <code>game/skins/</code></li>
+        <li>Reinicie o jogo e a música/mod aparece no song select</li>
+      </ul>
+      <p class="muted">Logado? Favoritos e “já baixei” ficam salvos na sua conta (neste navegador).</p>
+    </section>
+  </main>
+
+  <footer class="foot"><p>rhythm tap · <a href="https://github.com/reaisgomesfmg/Rhythm-tap">GitHub</a></p></footer>
+  <script src="js/auth.js"></script>
+  <script src="js/mods.js"></script>
+  <script src="js/site.js"></script>
+</body>
+</html>

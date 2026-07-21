@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>rhythm tap</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <canvas id="bg-fx" aria-hidden="true"></canvas>
+
+    <!-- ===== OSU-STYLE MAIN MENU ===== -->
+    <section id="screen-main" class="screen active osu-menu">
+      <div class="osu-menu-inner">
+        <div class="osu-logo-wrap">
+          <div class="osu-ring"></div>
+          <div class="osu-ring delay"></div>
+          <h1 class="osu-logo">rhythm<span>tap</span></h1>
+          <p class="osu-tag">click the circles · hit the keys</p>
+        </div>
+
+        <nav class="osu-nav">
+          <button class="osu-btn play" data-go="songs">
+            <span class="osu-btn-icon">▶</span>
+            <span class="osu-btn-text">
+              <strong>play</strong>
+              <small>solo · músicas</small>
+            </span>
+          </button>
+          <button class="osu-btn edit" data-go="create">
+            <span class="osu-btn-icon">✎</span>
+            <span class="osu-btn-text">
+              <strong>edit</strong>
+              <small>criar chart</small>
+            </span>
+          </button>
+          <button class="osu-btn community" data-go="community">
+            <span class="osu-btn-icon">◎</span>
+            <span class="osu-btn-text">
+              <strong>community</strong>
+              <small>importar · exportar</small>
+            </span>
+          </button>
+          <button class="osu-btn options" data-go="settings">
+            <span class="osu-btn-icon">⚙</span>
+            <span class="osu-btn-text">
+              <strong>options</strong>
+              <small>teclas · som · skin</small>
+            </span>
+          </button>
+        </nav>
+
+        <p class="osu-footer">use start.bat se o áudio não carregar · esc = voltar</p>
+      </div>
+    </section>
+
+    <!-- ===== SONG SELECT ===== -->
+    <section id="screen-songs" class="screen">
+      <div class="panel-page">
+        <header class="page-head">
+          <button class="btn-back" data-go="main">← back</button>
+          <h2>song select</h2>
+          <span class="page-hint" id="song-count-hint">—</span>
+        </header>
+
+        <div class="song-layout">
+          <div class="song-list" id="song-list"></div>
+          <aside class="song-side">
+            <div class="cover-hero" id="cover-hero">
+              <div class="cover-placeholder">?</div>
+            </div>
+            <div class="song-detail" id="song-detail">
+              <p class="muted">selecione uma música</p>
+            </div>
+            <div class="menu-panel compact">
+              <label class="field">
+                <span>dificuldade</span>
+                <select id="difficulty">
+                  <option value="easy">Easy</option>
+                  <option value="normal" selected>Normal</option>
+                  <option value="hard">Hard</option>
+                  <option value="insane">Insane</option>
+                </select>
+              </label>
+              <label class="field">
+                <span>estilo das notas (partida)</span>
+                <select id="noteStyle">
+                  <option value="arrows">Setas</option>
+                  <option value="circles">Bolinhas (osu)</option>
+                  <option value="bars">Barras</option>
+                  <option value="diamonds">Diamantes</option>
+                  <option value="rings">Anéis</option>
+                </select>
+              </label>
+              <div class="style-preview"><canvas id="preview-canvas" width="280" height="56"></canvas></div>
+              <label class="field">
+                <span>scroll speed</span>
+                <input type="range" id="scrollSpeed" min="0.6" max="2.8" step="0.1" value="1.3" />
+                <span id="scrollSpeedVal" class="hint">1.3x</span>
+              </label>
+            </div>
+            <button id="btn-play-song" class="btn primary" disabled>▶ play</button>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== SETTINGS ===== -->
+    <section id="screen-settings" class="screen">
+      <div class="panel-page settings-page">
+        <header class="page-head">
+          <button class="btn-back" data-go="main">← back</button>
+          <h2>options</h2>
+          <button class="btn sm ghost" id="btn-reset-settings">reset</button>
+        </header>
+
+        <div class="settings-grid">
+          <div class="menu-panel">
+            <h3 class="panel-title">teclas (keybinds)</h3>
+            <p class="muted sm-text">clique e aperte a nova tecla · setas / letras / números</p>
+            <div class="keybind-grid" id="keybind-grid"></div>
+          </div>
+
+          <div class="menu-panel">
+            <h3 class="panel-title">áudio</h3>
+            <label class="field">
+              <span>volume da música</span>
+              <input type="range" id="set-music-vol" min="0" max="1" step="0.01" />
+              <span class="hint" id="set-music-vol-val"></span>
+            </label>
+            <label class="field">
+              <span>volume SFX / miss</span>
+              <input type="range" id="set-sfx-vol" min="0" max="1" step="0.01" />
+              <span class="hint" id="set-sfx-vol-val"></span>
+            </label>
+            <label class="field">
+              <span>volume hit sound</span>
+              <input type="range" id="set-hit-vol" min="0" max="1" step="0.01" />
+              <span class="hint" id="set-hit-vol-val"></span>
+            </label>
+            <label class="field">
+              <span>offset de áudio (ms)</span>
+              <input type="range" id="set-offset" min="-150" max="150" step="1" />
+              <span class="hint" id="set-offset-val"></span>
+            </label>
+            <p class="muted sm-text">positivo atrasado? aumente o offset. adiantado? diminua.</p>
+          </div>
+
+          <div class="menu-panel">
+            <h3 class="panel-title">hit sound personalizado</h3>
+            <p class="muted sm-text">MP3 / WAV / OGG — toca em todo acerto (ou use o do chart)</p>
+            <div class="media-row">
+              <label class="btn sm">carregar som<input type="file" id="set-hit-sound" accept="audio/*" hidden /></label>
+              <button class="btn sm ghost" id="btn-test-hit">testar</button>
+              <button class="btn sm ghost" id="btn-clear-hit">limpar</button>
+            </div>
+            <p id="hit-sound-status" class="file-info-line">padrão do jogo</p>
+          </div>
+
+          <div class="menu-panel">
+            <h3 class="panel-title">ícone / efeito de acerto</h3>
+            <p class="muted sm-text">PNG/JPG transparente — aparece no receptor ao acertar</p>
+            <div class="media-row">
+              <label class="btn sm">carregar ícone<input type="file" id="set-hit-icon" accept="image/*" hidden /></label>
+              <button class="btn sm ghost" id="btn-clear-icon">limpar</button>
+            </div>
+            <div class="icon-preview-box" id="hit-icon-preview">sem ícone</div>
+          </div>
+
+          <div class="menu-panel">
+            <h3 class="panel-title">gameplay</h3>
+            <label class="field">
+              <span>estilo padrão das notas</span>
+              <select id="set-note-style">
+                <option value="arrows">Setas</option>
+                <option value="circles">Bolinhas</option>
+                <option value="bars">Barras</option>
+                <option value="diamonds">Diamantes</option>
+                <option value="rings">Anéis</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>escurecer fundo (bg dim)</span>
+              <input type="range" id="set-bg-dim" min="0" max="0.9" step="0.05" />
+              <span class="hint" id="set-bg-dim-val"></span>
+            </label>
+            <label class="field check">
+              <input type="checkbox" id="set-show-fps" />
+              <span>mostrar FPS</span>
+            </label>
+            <label class="field check">
+              <input type="checkbox" id="set-flash" checked />
+              <span>flash nas pistas</span>
+            </label>
+            <label class="field check">
+              <input type="checkbox" id="set-particles" checked />
+              <span>partículas de acerto</span>
+            </label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CREATE HUB ===== -->
+    <section id="screen-create" class="screen">
+      <div class="panel-page narrow">
+        <header class="page-head">
+          <button class="btn-back" data-go="main">← back</button>
+          <h2>edit / criar</h2>
+        </header>
+        <p class="community-blurb">
+          Carrega um áudio e edita no <b>mesmo visual do jogo</b>. Coloca capa, fundo, holds, hit sound do chart e exporta <b>.rtp</b>.
+        </p>
+        <label class="create-card file-card wide-card">
+          <input type="file" id="create-file" accept="audio/*,.mp3,.ogg,.wav,.m4a" hidden />
+          <span class="card-icon">📁</span>
+          <h3>carregar áudio</h3>
+          <p>MP3, OGG, WAV… abre o editor estilo play</p>
+        </label>
+        <div id="create-file-info" class="file-info hidden"></div>
+      </div>
+    </section>
+
+    <!-- ===== EDITOR (play-like) ===== -->
+    <section id="screen-editor" class="screen editor-screen">
+      <canvas id="editor-canvas"></canvas>
+      <video id="editor-bg-video" class="play-bg-video" muted loop playsinline></video>
+      <div id="editor-bg-image" class="play-bg-image"></div>
+      <div class="editor-dim"></div>
+
+      <header class="editor-topbar">
+        <button class="btn-back" id="btn-editor-back">← sair</button>
+        <input type="text" id="edit-title" placeholder="título" maxlength="80" />
+        <input type="text" id="edit-artist" placeholder="artista" maxlength="60" />
+        <span class="editor-tool-group">
+          <button class="tool-btn active" data-tool="tap" title="nota normal">● tap</button>
+          <button class="tool-btn" data-tool="hold" title="segurar tecla">━ hold</button>
+          <button class="tool-btn" data-tool="erase" title="apagar">✕</button>
+          <button class="tool-btn" data-tool="record" title="gravar no play">● rec</button>
+        </span>
+        <button class="btn sm ghost" id="btn-editor-play">▶</button>
+        <button class="btn sm ghost" id="btn-editor-stop">■</button>
+        <button class="btn sm primary" id="btn-save-community">salvar</button>
+        <button class="btn sm" id="btn-export-pack">.rtp</button>
+      </header>
+
+      <aside class="editor-side">
+        <h4>mídia do chart</h4>
+        <label class="side-upload">
+          <span>capa / ícone</span>
+          <input type="file" id="edit-cover" accept="image/*" />
+        </label>
+        <div class="mini-cover" id="edit-cover-preview"></div>
+        <label class="side-upload">
+          <span>fundo (imagem)</span>
+          <input type="file" id="edit-bg-image" accept="image/*" />
+        </label>
+        <label class="side-upload">
+          <span>fundo (vídeo)</span>
+          <input type="file" id="edit-bg-video" accept="video/*" />
+        </label>
+        <label class="side-upload">
+          <span>hit sound do chart</span>
+          <input type="file" id="edit-hitsound" accept="audio/*" />
+        </label>
+        <p class="side-hint" id="edit-media-status">sem mídia extra</p>
+        <hr />
+        <button class="btn sm ghost" id="btn-clear-notes">limpar notas</button>
+        <button class="btn sm ghost" id="btn-auto-map">auto-map (detectar beat)</button>
+        <p class="side-hint">tap: clique na pista · hold: clique e arraste · rec: play + teclas</p>
+      </aside>
+
+      <div class="editor-bottom">
+        <span id="edit-time">0:00</span>
+        <input type="range" id="edit-seek" min="0" max="1000" value="0" />
+        <span id="edit-duration">0:00</span>
+        <span class="editor-stats"><span id="edit-note-count">0</span> notas · <span id="edit-hold-count">0</span> holds</span>
+      </div>
+      <div class="editor-help-bar" id="editor-help">espaço = play · scroll = tempo · teclas = gravar no rec</div>
+    </section>
+
+    <!-- ===== COMMUNITY ===== -->
+    <section id="screen-community" class="screen">
+      <div class="panel-page">
+        <header class="page-head">
+          <button class="btn-back" data-go="main">← back</button>
+          <h2>community</h2>
+          <label class="btn sm" style="cursor:pointer">
+            importar .rtp
+            <input type="file" id="import-pack" accept=".rtp,.json,application/json" hidden />
+          </label>
+        </header>
+        <p class="community-blurb">
+          Charts neste PC. Exporte <b>.rtp</b> (áudio + notas + capa + fundo + hitsound) e mande pra outra pessoa importar.
+        </p>
+        <div class="song-list community" id="community-list"></div>
+        <p id="community-empty" class="empty-state hidden">nenhuma música ainda — crie ou importe um .rtp</p>
+      </div>
+    </section>
+
+    <!-- ===== LOADING ===== -->
+    <section id="screen-loading" class="screen overlay">
+      <div class="card osu-card">
+        <div class="osu-spinner"></div>
+        <h2 id="load-title">loading…</h2>
+        <p id="load-status" class="load-status">aguarde</p>
+        <div class="load-bar"><div id="load-fill"></div></div>
+      </div>
+    </section>
+
+    <!-- ===== GAME ===== -->
+    <section id="screen-game" class="screen">
+      <video id="play-bg-video" class="play-bg-video" muted loop playsinline></video>
+      <div id="play-bg-image" class="play-bg-image"></div>
+      <div class="play-dim" id="play-dim"></div>
+      <canvas id="game"></canvas>
+      <div id="hud">
+        <div class="hud-left">
+          <div class="stat"><span class="label">score</span><span id="hud-score">0</span></div>
+          <div class="stat"><span class="label">combo</span><span id="hud-combo">0</span></div>
+        </div>
+        <div class="hud-center"><div id="judgment"></div></div>
+        <div class="hud-right">
+          <div class="stat"><span class="label">acc</span><span id="hud-acc">100%</span></div>
+          <div class="health-wrap"><div class="health-bar"><div id="health-fill"></div></div></div>
+          <div id="fps-meter" class="hidden">0 fps</div>
+        </div>
+      </div>
+      <div id="song-title"></div>
+      <div id="pause-hint">esc pausa · space retoma</div>
+      <div id="touch-keys" class="hidden">
+        <button data-lane="0" class="touch-key">←</button>
+        <button data-lane="1" class="touch-key">↓</button>
+        <button data-lane="2" class="touch-key">↑</button>
+        <button data-lane="3" class="touch-key">→</button>
+      </div>
+    </section>
+
+    <!-- ===== PAUSE ===== -->
+    <section id="screen-pause" class="screen overlay">
+      <div class="card osu-card">
+        <h2>paused</h2>
+        <button id="btn-resume" class="btn primary">continuar</button>
+        <button id="btn-restart" class="btn">reiniciar</button>
+        <button id="btn-quit" class="btn ghost">song select</button>
+      </div>
+    </section>
+
+    <!-- ===== RESULT ===== -->
+    <section id="screen-result" class="screen">
+      <div class="card result-card osu-card">
+        <p id="result-rank" class="rank">S</p>
+        <h2 id="result-title">clear!</h2>
+        <p class="result-song" id="result-song-name">—</p>
+        <div class="result-grid">
+          <div><span class="label">score</span><span id="res-score">0</span></div>
+          <div><span class="label">accuracy</span><span id="res-acc">0%</span></div>
+          <div><span class="label">max combo</span><span id="res-combo">0</span></div>
+          <div><span class="label">perfect</span><span id="res-perfect">0</span></div>
+          <div><span class="label">great</span><span id="res-great">0</span></div>
+          <div><span class="label">good</span><span id="res-good">0</span></div>
+          <div><span class="label">miss</span><span id="res-miss">0</span></div>
+          <div><span class="label">notas</span><span id="res-notes">0</span></div>
+        </div>
+        <button id="btn-again" class="btn primary">de novo</button>
+        <button id="btn-menu" class="btn ghost">song select</button>
+      </div>
+    </section>
+  </div>
+
+  <script src="db.js"></script>
+  <script src="settings.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

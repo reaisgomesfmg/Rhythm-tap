@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>download — rhythm tap</title>
+  <link rel="stylesheet" href="css/site.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;600;800;900&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="bg-orbs" aria-hidden="true"></div>
+  <header class="top">
+    <a class="brand" href="index.html">rhythm<span>tap</span></a>
+    <nav class="nav">
+      <a href="index.html">home</a>
+      <a href="download.html" class="active">download</a>
+      <a href="mods.html">mods</a>
+      <a href="account.html" id="nav-account">conta</a>
+    </nav>
+    <a class="btn btn-sm" href="https://github.com/reaisgomesfmg/Rhythm-tap" target="_blank" rel="noopener">GitHub</a>
+  </header>
+
+  <main class="page">
+    <h1>download</h1>
+    <p class="lead narrow">
+      Jogo <strong>desktop nativo</strong> (Python + pygame). Não use wrappers tipo Electron —
+      o desempenho e o visual ficam ruins. Rode o jogo de verdade no PC.
+    </p>
+
+    <div class="dl-grid">
+      <article class="card dl-card featured">
+        <p class="tag">recomendado</p>
+        <h2>Windows — source + run.bat</h2>
+        <p>Clone ou baixe o ZIP do GitHub, entre em <code>game/</code> e rode <code>run.bat</code>.</p>
+        <ul class="check">
+          <li>Python 3.10+ (python.org)</li>
+          <li>pygame instalado automático pelo run.bat</li>
+          <li>Thunderstruck opcional em <code>game/assets/</code></li>
+        </ul>
+        <a class="btn primary" href="https://github.com/reaisgomesfmg/Rhythm-tap/archive/refs/heads/main.zip">⬇ baixar ZIP</a>
+        <a class="btn ghost" href="https://github.com/reaisgomesfmg/Rhythm-tap">abrir repositório</a>
+      </article>
+
+      <article class="card dl-card">
+        <p class="tag">dev</p>
+        <h2>via git</h2>
+        <pre class="code">git clone https://github.com/reaisgomesfmg/Rhythm-tap.git
+cd Rhythm-tap/game
+py -m pip install -r requirements.txt
+py main.py</pre>
+      </article>
+
+      <article class="card dl-card">
+        <p class="tag">build .exe</p>
+        <h2>PyInstaller (opcional)</h2>
+        <p>Gera um .exe nativo sem abrir navegador:</p>
+        <pre class="code">cd game
+py -m pip install pyinstaller
+pyinstaller --noconfirm --onefile --windowed --name RhythmTap main.py</pre>
+        <p class="muted">O exe fica em <code>game/dist/RhythmTap.exe</code>. Copie a pasta <code>assets</code> junto.</p>
+      </article>
+    </div>
+
+    <section class="card warn">
+      <h3>⚠ o que NÃO fazer</h3>
+      <ul>
+        <li>Não use “transformar site em app” (Electron, WebView wrappers genéricos) — trava e fica feio.</li>
+        <li>O protótipo HTML antigo está só em <code>legacy-web/</code> pra referência, não é o jogo oficial.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="foot"><p>rhythm tap · <a href="https://github.com/reaisgomesfmg/Rhythm-tap">GitHub</a></p></footer>
+  <script src="js/auth.js"></script>
+  <script src="js/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+{
+  "name": "Neon Night",
+  "lane_colors": ["#ff2bd6", "#00f0ff", "#39ff14", "#fcee0a"],
+  "bg": "#050510",
+  "accent": "#00f0ff",
+  "note_style_default": "rings"
+}

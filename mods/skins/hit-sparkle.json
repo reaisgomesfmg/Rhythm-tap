@@ -1,0 +1,6 @@
+{
+  "name": "Hit Sparkle",
+  "type": "texture-pack",
+  "files": ["hit.png", "perfect.png"],
+  "note": "Coloque PNGs com esses nomes em game/skins/ para usar no futuro."
+}

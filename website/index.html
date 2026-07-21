@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>rhythm tap — desktop rhythm game</title>
+  <meta name="description" content="Rhythm Tap: jogo de ritmo desktop nativo. Baixe o jogo, crie conta, pegue mods e skins." />
+  <link rel="stylesheet" href="css/site.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;600;800;900&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="bg-orbs" aria-hidden="true"></div>
+
+  <header class="top">
+    <a class="brand" href="index.html">rhythm<span>tap</span></a>
+    <nav class="nav">
+      <a href="index.html" class="active">home</a>
+      <a href="download.html">download</a>
+      <a href="mods.html">mods</a>
+      <a href="account.html" id="nav-account">conta</a>
+    </nav>
+    <a class="btn btn-sm" href="https://github.com/reaisgomesfmg/Rhythm-tap" target="_blank" rel="noopener">GitHub</a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">desktop · nativo · sem electron</p>
+        <h1>Aperte no tempo.<br /><span>Crie. Compartilhe.</span></h1>
+        <p class="lead">
+          Rhythm Tap é um rhythm game de verdade pro PC — Python + pygame.
+          Não é site disfarçado de app. 10 misses e a música desacelera… fail.
+        </p>
+        <div class="hero-cta">
+          <a class="btn primary" href="download.html">⬇ baixar o jogo</a>
+          <a class="btn ghost" href="mods.html">explorar mods</a>
+        </div>
+        <ul class="hero-stats">
+          <li><strong>4</strong><span>lanes</span></li>
+          <li><strong>10</strong><span>misses = fail</span></li>
+          <li><strong>.rtp</strong><span>mods community</span></li>
+        </ul>
+      </div>
+      <div class="hero-visual">
+        <div class="mock-game">
+          <div class="mock-top"></div>
+          <div class="mock-lanes">
+            <div class="lane c0"><i></i><i class="n"></i></div>
+            <div class="lane c1"><i></i><i class="n late"></i></div>
+            <div class="lane c2"><i></i><i class="n"></i></div>
+            <div class="lane c3"><i></i></div>
+          </div>
+          <p class="mock-judge">PERFECT</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="features">
+      <article class="card">
+        <div class="icon">⌨</div>
+        <h3>jogo desktop</h3>
+        <p>Roda local com Python/pygame. Visual estilo osu, holds, keybinds, scroll speed.</p>
+      </article>
+      <article class="card">
+        <div class="icon">💀</div>
+        <h3>fail de verdade</h3>
+        <p>10 erros → a música fica lenta e a tela de failed aparece. Pressure mode.</p>
+      </article>
+      <article class="card">
+        <div class="icon">◎</div>
+        <h3>mods & skins</h3>
+        <p>Baixe charts, texturas e packs da comunidade. Solte na pasta mods/ do jogo.</p>
+      </article>
+      <article class="card">
+        <div class="icon">👤</div>
+        <h3>conta community</h3>
+        <p>Crie conta no site pra favoritar mods e marcar o que você já baixou.</p>
+      </article>
+    </section>
+
+    <section class="band">
+      <h2>como começar</h2>
+      <ol class="steps">
+        <li><span>1</span> Baixe o repositório / release</li>
+        <li><span>2</span> Abra <code>game/run.bat</code> (instala pygame e abre o jogo)</li>
+        <li><span>3</span> Coloque mods em <code>game/mods</code> ou <code>mods/charts</code></li>
+        <li><span>4</span> Crie conta no site e explore packs</li>
+      </ol>
+      <a class="btn primary" href="download.html">ir pro download</a>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>rhythm tap · open source · <a href="https://github.com/reaisgomesfmg/Rhythm-tap">GitHub</a></p>
+  </footer>
+  <script src="js/auth.js"></script>
+  <script src="js/site.js"></script>
+</body>
+</html>

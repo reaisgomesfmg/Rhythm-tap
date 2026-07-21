@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "updated": "2026-07-20",
+  "charts": [
+    {
+      "id": "tutorial-pack",
+      "title": "Tutorial Beat (pack)",
+      "artist": "rhythm tap",
+      "bpm": 100,
+      "difficulty": "Easy",
+      "tags": ["tutorial", "official"],
+      "file": "charts/tutorial_info.json",
+      "description": "Chart de aprendizado com taps e holds."
+    },
+    {
+      "id": "thunder-dense",
+      "title": "Thunderstruck (dense guide)",
+      "artist": "AC/DC",
+      "bpm": 133,
+      "difficulty": "Hard",
+      "tags": ["rock", "official"],
+      "file": "charts/thunderstruck_info.json",
+      "description": "Use com o MP3 Thunderstruck na pasta assets do jogo."
+    }
+  ],
+  "skins": [
+    {
+      "id": "osu-pink",
+      "title": "osu Pink",
+      "author": "rhythm tap",
+      "file": "skins/osu-pink.json",
+      "description": "Paleta rosa/roxa inspirada em osu!."
+    },
+    {
+      "id": "neon-night",
+      "title": "Neon Night",
+      "author": "community",
+      "file": "skins/neon-night.json",
+      "description": "Cores neon cyan e magenta."
+    }
+  ],
+  "textures": [
+    {
+      "id": "hit-sparkle",
+      "title": "Hit Sparkle Pack",
+      "author": "community",
+      "file": "skins/hit-sparkle.json",
+      "description": "Metadados de textura de acerto (substitua PNGs na pasta skins)."
+    }
+  ]
+}

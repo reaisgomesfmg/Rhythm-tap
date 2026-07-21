@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>conta — rhythm tap</title>
+  <link rel="stylesheet" href="css/site.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;600;800;900&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="bg-orbs" aria-hidden="true"></div>
+  <header class="top">
+    <a class="brand" href="index.html">rhythm<span>tap</span></a>
+    <nav class="nav">
+      <a href="index.html">home</a>
+      <a href="download.html">download</a>
+      <a href="mods.html">mods</a>
+      <a href="account.html" class="active" id="nav-account">conta</a>
+    </nav>
+    <a class="btn btn-sm" href="https://github.com/reaisgomesfmg/Rhythm-tap" target="_blank" rel="noopener">GitHub</a>
+  </header>
+
+  <main class="page narrow-page">
+    <h1>conta</h1>
+    <p class="lead narrow">
+      Crie uma conta community pra favoritar mods e marcar downloads.
+      (Salvo neste navegador — open source, sem servidor pago.)
+    </p>
+
+    <div id="auth-logged" class="card hidden">
+      <h2>olá, <span id="who">—</span></h2>
+      <p class="muted">membro desde <span id="since">—</span></p>
+      <div class="stat-row">
+        <div><strong id="fav-count">0</strong><span>favoritos</span></div>
+        <div><strong id="dl-count">0</strong><span>baixados</span></div>
+      </div>
+      <label class="field">
+        <span>display name no jogo (opcional)</span>
+        <input type="text" id="display-name" maxlength="24" placeholder="seu nick" />
+      </label>
+      <button class="btn primary" id="btn-save-profile">salvar perfil</button>
+      <button class="btn ghost" id="btn-logout">sair</button>
+      <p id="profile-msg" class="ok-msg"></p>
+    </div>
+
+    <div id="auth-forms" class="auth-split">
+      <form class="card" id="form-login">
+        <h2>entrar</h2>
+        <label class="field"><span>usuário</span><input name="user" required autocomplete="username" /></label>
+        <label class="field"><span>senha</span><input name="pass" type="password" required autocomplete="current-password" /></label>
+        <button class="btn primary" type="submit">entrar</button>
+        <p class="err" id="login-err"></p>
+      </form>
+
+      <form class="card" id="form-register">
+        <h2>criar conta</h2>
+        <label class="field"><span>usuário</span><input name="user" required minlength="3" maxlength="20" autocomplete="username" /></label>
+        <label class="field"><span>email (opcional)</span><input name="email" type="email" autocomplete="email" /></label>
+        <label class="field"><span>senha</span><input name="pass" type="password" required minlength="4" autocomplete="new-password" /></label>
+        <button class="btn primary" type="submit">criar</button>
+        <p class="err" id="reg-err"></p>
+        <p class="muted sm">Senha fica hasheada localmente (não envia pra servidor).</p>
+      </form>
+    </div>
+  </main>
+
+  <footer class="foot"><p>rhythm tap · <a href="https://github.com/reaisgomesfmg/Rhythm-tap">GitHub</a></p></footer>
+  <script src="js/auth.js"></script>
+  <script src="js/account.js"></script>
+  <script src="js/site.js"></script>
+</body>
+</html>
