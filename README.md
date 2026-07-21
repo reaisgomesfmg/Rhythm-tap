@@ -10,8 +10,10 @@
 
 **Repo:** https://github.com/reaisgomesfmg/Rhythm-tap  
 
-**Site (GitHub Pages):** Settings → Pages → Deploy from branch `main` / folder `/website`  
+**Site (GitHub Pages):** veja [como ativar](#como-ativar-o-site-github-pages)  
 → `https://reaisgomesfmg.github.io/Rhythm-tap/`
+
+**Releases (.exe):** rode o workflow **Build & Release** ou crie uma tag `v1.0.0`
 
 ---
 
@@ -91,3 +93,34 @@ legacy-web/     # protótipo browser antigo
 ## Licença
 
 Open source / community. Áudio de terceiros é responsabilidade de quem adicionar os arquivos.
+
+---
+
+## Como ativar o site (GitHub Pages)
+
+1. Abra o repo: https://github.com/reaisgomesfmg/Rhythm-tap
+2. Clique em **Settings** (Configurações)
+3. No menu esquerdo: **Pages**
+4. Em **Build and deployment**:
+   - **Source:** Deploy from a branch
+   - **Branch:** `main`
+   - **Folder:** `/website`  ← importante (não é `/root`)
+5. Clique em **Save**
+6. Espere 1–2 minutos e abra:
+   **https://reaisgomesfmg.github.io/Rhythm-tap/**
+
+Se der 404: confira se a pasta é mesmo `/website` e se existe `website/index.html` no branch `main`.
+
+### Criar release com .exe (automático)
+
+**Opção A — pela interface**
+1. Repo → **Actions**
+2. Workflow **Build & Release**
+3. **Run workflow** → versão `v1.0.0` → Run
+4. Depois vá em **Releases** e baixe `RhythmTap-Windows.zip`
+
+**Opção B — por tag (git)**
+```bash
+git tag v1.0.0
+git push origin v1.0.0
+```

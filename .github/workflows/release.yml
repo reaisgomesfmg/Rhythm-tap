@@ -1,0 +1,100 @@
+name: Build & Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Versão do release (ex: v1.0.0)"
+        required: true
+        default: "v1.0.0"
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install deps
+        working-directory: game
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt pyinstaller
+
+      - name: Build exe with PyInstaller
+        working-directory: game
+        run: |
+          pyinstaller --noconfirm --onefile --windowed --name RhythmTap main.py
+          if (!(Test-Path dist/RhythmTap.exe)) { throw "Build failed: exe not found" }
+
+      - name: Pack release zip
+        shell: pwsh
+        run: |
+          $out = "RhythmTap-Windows"
+          New-Item -ItemType Directory -Force -Path $out | Out-Null
+          Copy-Item game/dist/RhythmTap.exe $out/
+          Copy-Item -Recurse game/assets $out/assets -ErrorAction SilentlyContinue
+          New-Item -ItemType Directory -Force -Path $out/mods, $out/charts, $out/skins | Out-Null
+          if (Test-Path mods) { Copy-Item -Recurse mods/* $out/mods/ -ErrorAction SilentlyContinue }
+          @"
+          Rhythm Tap — Windows build
+
+          1. Rode RhythmTap.exe
+          2. Coloque charts em mods/ ou charts/
+          3. Skins em skins/
+          4. Músicas extras em assets/ (ex: thunderstruck.mp3)
+
+          Site: https://reaisgomesfmg.github.io/Rhythm-tap/
+          Repo: https://github.com/reaisgomesfmg/Rhythm-tap
+          "@ | Set-Content $out/LEIA-ME.txt -Encoding UTF8
+          Compress-Archive -Path $out/* -DestinationPath RhythmTap-Windows.zip -Force
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: RhythmTap-Windows
+          path: RhythmTap-Windows.zip
+
+      - name: Resolve tag name
+        id: tag
+        shell: bash
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "name=${{ github.event.inputs.version }}" >> $GITHUB_OUTPUT
+          else
+            echo "name=${GITHUB_REF_NAME}" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.tag.outputs.name }}
+          name: Rhythm Tap ${{ steps.tag.outputs.name }}
+          body: |
+            ## Rhythm Tap ${{ steps.tag.outputs.name }}
+
+            ### Windows
+            - Baixe **RhythmTap-Windows.zip**
+            - Extraia e rode `RhythmTap.exe`
+            - Não é Electron — build nativo (PyInstaller + pygame)
+
+            ### Site
+            https://reaisgomesfmg.github.io/Rhythm-tap/
+
+            ### Código-fonte
+            Clone o repo e use `game/run.bat` se preferir rodar com Python.
+          files: RhythmTap-Windows.zip
+          generate_release_notes: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

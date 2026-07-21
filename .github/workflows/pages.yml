@@ -1,0 +1,25 @@
+# Opcional: garante que a pasta website/ está ok.
+# O site em si é ativado em Settings → Pages → /website
+name: Pages check
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "website/**"
+      - "mods/**"
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify website files
+        run: |
+          test -f website/index.html
+          test -f website/download.html
+          test -f website/mods.html
+          test -f website/account.html
+          test -f website/.nojekyll
+          echo "Website OK — ative Pages: Settings → Pages → Branch main → /website"
